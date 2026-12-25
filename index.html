@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرقي عبد الرؤوف | مترشح المجلس الأعلى للشباب - تبسة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #064e3b; /* أخضر زمردي داكن */
+            --primary-light: #047857;
+            --gold: #d97706;
+            --gold-light: #fbbf24;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #022c22 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem 3rem;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .slogan {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--gold-light);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        .profile-card {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+            background-color: #fff;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .location {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 850px;
+            margin: -2rem auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--primary);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Badges Grid */
+        .badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .badge-item {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        /* Program Accordion */
+        .program-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+
+        .program-btn {
+            width: 100%;
+            background: #f8fafc;
+            border: none;
+            padding: 1rem;
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .program-btn:hover {
+            background: #ecfdf5;
+        }
+
+        .program-content {
+            display: none;
+            padding: 1rem;
+            background: var(--white);
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .program-item.active .program-content {
+            display: block;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+        }
+
+        /* Suggestions Feed */
+        .suggestion-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .suggestion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .tag {
+            background: var(--gold);
+            color: var(--white);
+            padding: 0.15rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .like-btn {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .like-btn:hover {
+            background: #ecfdf5;
+            border-color: var(--primary);
+        }
+
+        /* Social & Footer */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .fb-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1877f2;
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            background: var(--white);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="slogan">معاً .. من أجل شباب جزائر أقوى</div>
+        <div class="profile-card">
+            <img src="23108.jpg" alt="شرقي عبد الرؤوف" class="profile-img" onerror="this.style.display='none'">
+            <h1>شرقي عبد الرؤوف</h1>
+            <div class="subtitle">مترشح لعضوية المجلس الأعلى للشباب</div>
+            <div class="location">📍 ولاية تبسة - بلدية تبسة | 20 سنة</div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- نبذة عن المترشح -->
+        <section class="card">
+            <h2>👤 نبذة عني</h2>
+            <p>
+                شاب طموح من ولاية تبسة، أؤمن بأن صوت الشباب هو المحرك الأساسي للتنمية المحلية والوطنية. أجمع بين التكوين الأكاديمي في مجال التكنولوجيا والاتصالات، والخبرة الميدانية في النشاط الجمعوي وريادة الأعمال.
+            </p>
+            <div class="badges">
+                <div class="badge-item">🎓 طالب ماستر اتصالات سلكية ولاسلكية</div>
+                <div class="badge-item">📜 ليسانس اتصالات سلكية ولاسلكية</div>
+                <div class="badge-item">💼 منخرط في غرفة التجارة والصناعة لولاية تبسة (أصغر مستثمر)</div>
+                <div class="badge-item">🤝 نشاط جمعوي: منخرط سابقاً في منظمة طلابية</div>
+            </div>
+        </section>
+
+        <!-- البرنامج الانتخابي -->
+        <section class="card">
+            <h2>🎯 محاور برنامجي</h2>
+            <p style="margin-bottom: 1rem; color: #64748b; font-size: 0.95rem;">اضغط على كل محور لقراءة التفاصيل:</p>
+            
+            <div class="program-item">
+                <button class="program-btn" onclick="toggleProgram(this)">
+                    1. دعم المقاولاتية والمشاريع المصغرة <span>▼</span>
+                </button>
+                <div class="program-content">
+                    مرافقة الشباب حاملي الأفكار في ولاية تبسة، وتسهيل التواصل بينهم وبين غرفة التجارة والصناعة وهيئات الدعم لتجسيد مشاريعهم الاستثمارية.
+                </div>
+            </div>
+
+            <div class="program-item">
+                <button class="program-btn" onclick="toggleProgram(this)">
+                    2. الرقمنة والتكنولوجيا الحديثة <span>▼</span>
+                </button>
+                <div class="program-content">
+                    تشجيع المبادرات الرقمية ودورات التكوين في مجالات الاتصالات والبرمجة لرفع كفاءة الشباب وإدماجهم في الاقتصاد الرقمي.
+                </div>
+            </div>
+
+            <div class="program-item">
+                <button class="program-btn" onclick="toggleProgram(this)">
+                    3. إشراك الشباب الجامعي والجمعوي <span>▼</span>
+                </button>
+                <div class="program-content">
+                    خلق همزة وصل دائمة بين الجامعة، الجمعيات الطلابية، وصناع القرار لنقل انشغالات الشباب بواقعية ومسؤولية.
+                </div>
+            </div>
+        </section>
+
+        <!-- استقبال الآراء والمقترحات -->
+        <section class="card">
+            <h2>💡 شاركني رأيك ومقترحك</h2>
+            <p style="margin-bottom: 1rem; color: #64748b; font-size: 0.95rem;">
+                مساحتك الخاصة لتقديم أي فكرة أو انشغال يهم شباب بلدية وولاية تبسة:
+            </p>
+            <form id="suggestionForm">
+                <div class="form-group">
+                    <label for="name">الاسم (اختياري)</label>
+                    <input type="text" id="name" placeholder="اكتب اسمك أو لقباً...">
+                </div>
+                <div class="form-group">
+                    <label for="category">المجال</label>
+                    <select id="category">
+                        <option value="تشغيل ومقاولاتية">تشغيل ومقاولاتية</option>
+                        <option value="جامعة وتكوين">جامعة وتكوين</option>
+                        <option value="رياضة وثقافة">رياضة وثقافة</option>
+                        <option value="رقمنة وتكنولوجيا">رقمنة وتكنولوجيا</option>
+                        <option value="انشغال محلي">انشغال محلي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="idea">المقترح أو الرأي</label>
+                    <textarea id="idea" rows="3" required placeholder="اكتب فكرتك أو انشغالك هنا..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">إرسال المقترح</button>
+            </form>
+
+            <div id="suggestionsList" style="margin-top: 1.5rem;"></div>
+        </section>
+
+        <!-- التواصل -->
+        <section class="card" style="text-align: center;">
+            <h2>📱 تواصل معي</h2>
+            <p>شباب واعٍ.. من أجل جزائر أفضل</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1AbV2rBMc6/" target="_blank" class="fb-btn">
+                    متابعتي على فيسبوك
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 شرقي عبد الرؤوف - مترشح المجلس الأعلى للشباب (ولاية تبسة)
+    </footer>
+
+    <script>
+        // فتح وإغلاق محاور البرنامج
+        function toggleProgram(btn) {
+            const item = btn.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // نظام حفظ المقترحات محلياً في المتصفح
+        const form = document.getElementById('suggestionForm');
+        const list = document.getElementById('suggestionsList');
+
+        let suggestions = JSON.parse(localStorage.getItem('csj_suggestions')) || [
+            {
+                id: 1,
+                name: "شاب من تبسة",
+                category: "تشغيل ومقاولاتية",
+                idea: "نحتاج ورشات دورية لتبسيط إجراءات إنشاء المؤسسات المصغرة والناشئة في الولاية.",
+                likes: 12
+            }
+        ];
+
+        function renderSuggestions() {
+            list.innerHTML = '<h3 style="font-size:1.1rem; color:#064e3b; margin-bottom:0.5rem;">آخر المقترحات:</h3>';
+            suggestions.forEach((s, index) => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-box';
+                div.innerHTML = `
+                    <div class="suggestion-header">
+                        <strong>${escapeHtml(s.name || 'فاعل خير')}</strong>
+                        <span class="tag">${escapeHtml(s.category)}</span>
+                    </div>
+                    <p>${escapeHtml(s.idea)}</p>
+                    <button class="like-btn" onclick="likeSuggestion(${index})">👍 دعم الفكرة (${s.likes})</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        window.likeSuggestion = function(index) {
+            suggestions[index].likes += 1;
+            localStorage.setItem('csj_suggestions', JSON.stringify(suggestions));
+            renderSuggestions();
+        };
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const category = document.getElementById('category').value;
+            const idea = document.getElementById('idea').value.trim();
+
+            if (!idea) return;
+
+            suggestions.unshift({
+                id: Date.now(),
+                name: name || 'مواطن شاب',
+                category,
+                idea,
+                likes: 1
+            });
+
+            localStorage.setItem('csj_suggestions', JSON.stringify(suggestions));
+            form.reset();
+            renderSuggestions();
+            alert('شكراً لك! تم تسجيل مقترحك بنجاح.');
+        });
+
+        renderSuggestions();
+    </script>
+</body>
+</html>
